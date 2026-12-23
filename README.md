@@ -1,35 +1,58 @@
 # Study Together
 
-Green-themed study tracker and planner inspired by publicly documented workflows in YPT. This is an original implementation; it does not copy YPT's proprietary code, branding, assets, or private APIs.
+A green, collaborative study workspace inspired by publicly documented YPT workflows. This is an original implementation and does not copy YPT proprietary code, branding, assets, or private APIs.
 
-## Features included in this first web build
+## Current prototype features
+
 - Supabase email/password sign-in and sign-up
-- Subject creation and subject-wise recorded time
-- Stopwatch study sessions with pause/resume/finish
-- Pomodoro focus/break mode
-- Timeline using saved study sessions
-- Calendar-based planner and to-do list
-- Statistics derived from the signed-in user's real records
-- Green UI, responsive navigation, and empty states
-- No generated sample students, sessions, group members, ranking, or statistics
+- Subject creation, stopwatch sessions, pause/resume and Pomodoro mode
+- Timeline, calendar planner, to-do list and study statistics
+- Study groups, invite-code join, group chat and group ranking foundation
+- Hierarchical syllabus builder: course/subject/chapter/topic/subtopic/question
+- Revision plans with repetition counts and due dates
+- Question targets with progress and deadline status audit
+- Public learner directory search and consent-based personal chat requests
+- Private messages become available only after a chat request is accepted
+- Voice-call permission requests and call signalling database foundation
+- Responsive premium green UI with glass-like panels, metallic progress bars, shadows and hover transitions
+- No generated sample students, sessions, group members, rankings or statistics
 
 ## Stack
+
 Next.js 15, React 19, TypeScript, Supabase JS, PostgreSQL.
 
 ## Windows setup
+
 1. Install Node.js 20.9+.
 2. Clone this repository.
 3. Copy `.env.example` to `.env.local`.
-4. Keep the supplied Supabase URL and set `NEXT_PUBLIC_SUPABASE_ANON_KEY` to the project's publishable key. Do not use a service-role key in browser code.
+4. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (the Supabase publishable key). Never put a service-role/secret key in browser code.
 5. Run `npm install`, then `npm run dev`.
 6. Open http://localhost:3000.
 
+## Routes
+
+- `/` — Timer, timeline, planner, groups and statistics
+- `/academy` — Syllabus hierarchy, revision plans and question targets
+- `/connect` — Learner search, chat requests, accepted private chat and call requests
+
 ## Database
-The project expects the existing Study Together Supabase project and its tables: `profiles`, `subjects`, `study_sessions`, `study_goals`, `study_groups`, `group_members`, and `friendships`. Review column names and RLS policies against your live project before applying any schema changes. Do not run migrations blindly over a database that already contains similarly named tables.
 
-## Not yet implemented
-Full group creation/join flows, live room presence, chat, friend requests, realtime leaderboard aggregation, notifications, platform-level app blocking, Wear OS/Apple Watch integrations, and planner sleep blocks/profile decorations remain future work. On web, OS-level app blocking and wearable support need native integrations and platform permissions. These areas are intentionally not filled with fabricated data.
+The application uses the existing Study Together Supabase project. Migrations are in `supabase/migrations`. Migration 0004 adds syllabus hierarchy, revision plans, question targets, direct chat requests/messages, voice-call requests and call signalling records, with row-level security policies. Migration 0005 corrects bidirectional call-request permissions and adds the chat/call tables to Supabase Realtime.
 
-YPT public product feature references:
+The current prototype implements voice-call permission/invitation records, not the live WebRTC audio transport. Live audio needs a browser media layer, call lifecycle handling, ICE/STUN/TURN configuration, and careful permission/device testing before it can be called functional.
+
+## Prototype limitations / next engineering steps
+
+- Add actual WebRTC audio calling and reliable reconnect/timeout handling.
+- Add realtime subscriptions and presence to group and direct chats.
+- Connect timer sessions directly to syllabus nodes and persist topic-level study history.
+- Add server-side scheduled deadline notifications for revision and question targets (the current question-target audit status is calculated from stored counts and deadlines when viewed/updated).
+- Add profile/privacy controls, block/report flows, and stronger moderation.
+- Run a full production build and security review before public deployment.
+
+This is an evolving prototype. Features should be tested against the live Supabase schema and RLS policies before wider use.
+
+YPT public product references:
 - https://play.google.com/store/apps/details?id=com.pallo.passiontimerscoped
 - https://apps.apple.com/in/app/ypt-study-timer-tracker/id1441909643
