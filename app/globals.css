@@ -96,3 +96,64 @@ textarea.academyInput{min-height:82px;resize:vertical}
 .academyToast{position:fixed;right:22px;bottom:22px;z-index:100;padding:12px 17px;background:#163d2b;color:white;border-radius:11px;box-shadow:0 12px 30px #0c291c40;font-size:11px}
 @media(max-width:850px){.academyGrid{grid-template-columns:1fr}.academyHero{padding:32px 0 23px}}
 @media(max-width:580px){.academy{padding:0 14px 35px}.academyHero{align-items:flex-start}.heroOrb{width:62px;height:62px;border-radius:18px}.heroOrb svg{width:27px}.academyHero h1{font-size:29px}.academyPanel{padding:16px}.academyTabs button{flex:1;justify-content:center;padding:10px 8px;font-size:9px}.searchRow{flex-direction:column}.searchRow .academyPrimary{justify-content:center}.nodeMain{gap:6px}.nodeMain>b{font-size:10px}}
+
+
+/* Neo-brutalist window kit — hard edges, flat fills, ink outlines, offset shadows */
+:root{--neo-ink:#171914;--neo-paper:#f6f2e7;--neo-lime:#c8f36b;--neo-mint:#a8ebcf;--neo-pink:#ff9caa;--neo-yellow:#ffd45c;--neo-blue:#9bd6ff;--neo-muted:#5d655a}
+html,body{background:#f6f2e7!important;color:var(--neo-ink)!important}
+body{background-image:radial-gradient(#17191418 1px,transparent 1px)!important;background-size:14px 14px!important;background-attachment:fixed}
+.app{background:transparent!important}
+.sidebar,.main,.topbar,.card,.academyPanel,.modal,.chatWindow{backdrop-filter:none!important;background:#fffdf6!important;border:2px solid var(--neo-ink)!important;border-radius:3px!important;box-shadow:5px 5px 0 var(--neo-ink)!important}
+.sidebar{background:var(--neo-lime)!important;border-right:2px solid var(--neo-ink)!important;box-shadow:5px 0 0 var(--neo-ink)!important}
+.brandIcon,.panelIcon,.heroOrb,.personAvatar,.groupSymbol{border:2px solid var(--neo-ink)!important;border-radius:3px!important;box-shadow:3px 3px 0 var(--neo-ink)!important;background:var(--neo-mint)!important;color:var(--neo-ink)!important}
+.brandIcon{background:var(--neo-ink)!important;color:var(--neo-lime)!important}
+.navLink,.navExtras a{border:2px solid transparent!important;border-radius:2px!important;color:var(--neo-ink)!important;font-weight:800!important}
+.navLink:hover,.navExtras a:hover{background:#fffdf6!important;border-color:var(--neo-ink)!important;box-shadow:3px 3px 0 var(--neo-ink)!important;transform:translate(-1px,-1px)!important}
+.navLink.active{background:var(--neo-ink)!important;color:var(--neo-lime)!important;border-color:var(--neo-ink)!important;box-shadow:3px 3px 0 #fffdf6!important}
+.topbar{border-bottom:2px solid var(--neo-ink)!important;background:var(--neo-yellow)!important;box-shadow:4px 4px 0 var(--neo-ink)!important}
+.primary,.academyPrimary,.textAction,.roundAction,.secondary,.stop,.iconBtn,.switcher button,.academyTabs button,.calendar button,.calendarHead button,.nodeActions button,.counterActions button{border:2px solid var(--neo-ink)!important;border-radius:2px!important;box-shadow:3px 3px 0 var(--neo-ink)!important;font-weight:850!important;transition:transform .12s ease,box-shadow .12s ease!important}
+.primary,.academyPrimary{background:var(--neo-lime)!important;color:var(--neo-ink)!important}
+.secondary,.textAction,.roundAction{background:var(--neo-mint)!important;color:var(--neo-ink)!important}
+.stop,.dangerText{background:var(--neo-pink)!important;color:var(--neo-ink)!important}
+button:hover:not(:disabled){transform:translate(-2px,-2px)!important;box-shadow:5px 5px 0 var(--neo-ink)!important}
+button:active:not(:disabled){transform:translate(2px,2px)!important;box-shadow:1px 1px 0 var(--neo-ink)!important}
+button:disabled{opacity:.45!important}
+.card,.academyPanel{padding:22px!important;box-shadow:5px 5px 0 var(--neo-ink)!important}
+.card:hover,.academyPanel:hover{box-shadow:7px 7px 0 var(--neo-ink)!important;border-color:var(--neo-ink)!important}
+.pageHead h1,.timerTitle h1,.academyHero h1{font-weight:950!important;letter-spacing:-1.8px!important;text-transform:uppercase!important}
+.pageHead small,.timerTitle small,.academyHero small,.panelHeading small{color:#465044!important;font-weight:950!important;letter-spacing:1.6px!important}
+.dial{border:3px solid var(--neo-ink)!important;border-radius:50%!important;background:var(--neo-yellow)!important;box-shadow:7px 7px 0 var(--neo-ink)!important;outline:0!important}
+.dial:before{display:none!important}
+.dial b{font-weight:950!important;color:var(--neo-ink)!important}
+.dial small{font-weight:950!important;color:var(--neo-ink)!important}
+.bars i,.metalTrack i{background:var(--neo-lime)!important;border:1px solid var(--neo-ink)!important;box-shadow:none!important}
+.metalTrack{border:2px solid var(--neo-ink)!important;border-radius:2px!important;background:#e9e3d4!important;height:10px!important}
+.academy{background:transparent!important;color:var(--neo-ink)!important}
+.academyTop{border-bottom:2px solid var(--neo-ink)!important}
+.academyHero{background:var(--neo-lime)!important;border:2px solid var(--neo-ink)!important;box-shadow:6px 6px 0 var(--neo-ink)!important;padding:28px!important;margin:24px 0 20px!important}
+.academyHero h1{color:var(--neo-ink)!important}
+.academyHero p{color:#30382e!important;font-weight:600!important}
+.heroOrb{background:var(--neo-yellow)!important}
+.academyTabs button{background:#fffdf6!important;color:var(--neo-ink)!important}
+.academyTabs button.selected{background:var(--neo-ink)!important;color:var(--neo-lime)!important;box-shadow:4px 4px 0 var(--neo-lime)!important}
+.panelHeading h2{font-weight:950!important;text-transform:uppercase!important;letter-spacing:-.5px!important}
+.academySelect,.academyInput,.chatComposer input,.signinBox input,.modal input{background:#fffdf6!important;border:2px solid var(--neo-ink)!important;border-radius:2px!important;box-shadow:3px 3px 0 #17191433!important;color:var(--neo-ink)!important}
+.academySelect:focus,.academyInput:focus{outline:3px solid var(--neo-yellow)!important;outline-offset:2px!important;box-shadow:3px 3px 0 var(--neo-ink)!important}
+.nodeMain{background:#fffdf6!important;border:2px solid var(--neo-ink)!important;border-radius:2px!important;box-shadow:3px 3px 0 #17191433!important}
+.nodeType{border:1px solid var(--neo-ink)!important;border-radius:2px!important;background:var(--neo-blue)!important;color:var(--neo-ink)!important;font-weight:950!important}
+.nodeType.chapter{background:var(--neo-yellow)!important;color:var(--neo-ink)!important}.nodeType.topic{background:var(--neo-mint)!important;color:var(--neo-ink)!important}.nodeType.subtopic{background:var(--neo-pink)!important;color:var(--neo-ink)!important}.nodeType.question{background:#d7c3ff!important;color:var(--neo-ink)!important}
+.syllabusNode{border-left:2px solid var(--neo-ink)!important}
+.goalRow,.personRow,.requestRow{border-bottom:2px dashed #aaa99d!important}
+.goalInfo b,.personInfo b,.requestRow b{font-weight:900!important;color:var(--neo-ink)!important}
+.callPanel,.importBox,.noticeRow,.activeCallBar{border:2px solid var(--neo-ink)!important;border-radius:2px!important;background:#fffdf6!important;box-shadow:4px 4px 0 var(--neo-ink)!important;padding:15px!important}
+.fileButton{display:inline-flex!important;align-items:center!important;gap:8px!important;background:var(--neo-yellow)!important;border:2px solid var(--neo-ink)!important;box-shadow:3px 3px 0 var(--neo-ink)!important;padding:10px 12px!important;color:var(--neo-ink)!important;font-weight:900!important;cursor:pointer!important}
+.fileButton input{display:none!important}
+.noticeRow{width:100%;display:grid;text-align:left;gap:6px;margin:8px 0}.noticeRow.unread{background:var(--neo-mint)!important}
+.chatOverlay{background:#171914b8!important;backdrop-filter:none!important}
+.chatWindow{background:#fffdf6!important}
+.chatWindow>header{background:var(--neo-yellow)!important;border-bottom:2px solid var(--neo-ink)!important}
+.privateBubble{border:2px solid var(--neo-ink)!important;border-radius:3px!important;background:var(--neo-mint)!important;color:var(--neo-ink)!important;box-shadow:2px 2px 0 var(--neo-ink)!important}
+.privateBubble.mine{background:var(--neo-lime)!important;color:var(--neo-ink)!important}
+.academyToast,.toast{background:var(--neo-ink)!important;color:var(--neo-lime)!important;border:2px solid var(--neo-ink)!important;border-radius:2px!important;box-shadow:4px 4px 0 var(--neo-yellow)!important}
+.empty{border:2px dashed #8d9187!important;border-radius:2px!important;background:#fffdf6!important}
+@media(max-width:850px){.academyHero{padding:20px!important}.card,.academyPanel{padding:16px!important}}
