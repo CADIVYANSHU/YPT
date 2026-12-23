@@ -16,6 +16,49 @@ Public App Store / Google Play material describes YPT as a study timer, tracker,
 
 The user's direct YPT feature observations additionally require parity planning for: calendar, store, attendance, invitations, notifications, internal settings, and day schedule. Exact behaviour and sub-screens for these items must be verified against the installed YPT app/screenshots where public documentation is insufficient.
 
+## Community-researched YPT feature detail (23 December 2026)
+
+Community sources add important details that the short store description misses:
+
+### Core timer, tasks and planner
+- Subject-based timer with a 5 AM study-day reset reported in the community manual (treat reset boundary as a configurable product rule, not hard-code without validation).
+- Subject-linked To-Dos, repeat on selected weekdays, and move/copy tasks to other dates.
+- Planner supports adding/editing past study records and break records; users report a break-record setting.
+- To-Do completion is a journal-like outcome, not only a binary checkbox: community tutorial describes Complete / Half / Nothing.
+- Group views surface members' To-Dos and progress.
+
+### Groups, attendance and accountability
+- Group creation includes name, category, target study time, member limit, private/password option and introduction.
+- Invite via QR code/link; groups can be searched by case-sensitive name.
+- Group leader controls membership, group chat enablement, who may chat and message limits; historical community manual says chat may be restricted to break time.
+- Member insights show total study time, allowed-app time, daily target completion and status.
+- Wake-up/reminder action sends a notification to a group member.
+- Group missions support configurable rules, verification times and frequency; documented examples include wake-up / sit-at-desk and photo proof. Mission participation appears in a logbook, ranking and member insights.
+- Community reports studying across multiple groups simultaneously; design membership and presence accordingly.
+- Calendar has schedule/day-off controls; community manual describes marking day off from calendar schedule.
+- Study timer history and daily reset behaviour need timezone-aware tests.
+
+### Focus support and utility tools
+- Allowed Apps list; app-blocking behaviour is native OS-only.
+- Community tutorial mentions in-app dictionary, timer, stopwatch, basic calculator and white noise.
+- CamStudy/photo accountability is not equivalent to live video; distinguish scheduled photo proof from optional camera/video study rooms.
+- Pomodoro/break notifications are part of the expected focus workflow.
+
+### Social/store/profile
+- Community manual documents a Studicon Store, gifts, flame currency, purchased profile icons and group-level block list management.
+- Current release notes add profile backgrounds, stickers, text and countdown decorations.
+- Group posts / chat, invitations and group controls are more extensive than a simple group chat.
+- A community thread also asks for friend-to-friend messaging, habit tracking and a desktop version, indicating web-first availability is a product differentiator.
+
+### Community feedback and design risks
+- Users praise subject time tracking, To-Dos, Pomodoro, app blocking, groups and time-lapse/accountability.
+- Complaints/requests include: no satisfying audible Pomodoro alarm, nested/slow entry for past activity, desire for desktop/web, habit tracking, calls/video calls, and less competitive/social pressure.
+- Recent community posts describe some users finding the app too social/competitive and disliking intrusive ads or gimmicky changes. Therefore Study Together should make social ranking optional, support private/personal-first mode, avoid forced ads, and allow users to mute group activity.
+- A historical manual warns repeated-task deletion may delete prior generated tasks; implement safe recurrence editing with per-occurrence vs entire-series controls.
+
+### Source quality note
+Community manuals and threads are user-generated and may describe older versions or region-specific behaviour. Treat them as workflow evidence, not guaranteed current product specifications. Official store listings and release notes remain authoritative for currently advertised features.
+
 ## Product direction
 A responsive, pastel-card study workspace for CA Foundation, CA Intermediate and CA Final learners. Keep the YPT-style core loop (plan → focus → log → review → study with peers) while adding CA syllabus depth, chapter/topic progress, revision analytics and question targets.
 
