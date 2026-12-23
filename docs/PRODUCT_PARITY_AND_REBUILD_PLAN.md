@@ -24,6 +24,7 @@ Community sources add important details that the short store description misses:
 - Subject-based timer with a 5 AM study-day reset reported in the community manual (treat reset boundary as a configurable product rule, not hard-code without validation).
 - Subject-linked To-Dos, repeat on selected weekdays, and move/copy tasks to other dates.
 - Planner supports adding/editing past study records and break records; users report a break-record setting.
+- Calendar integration/sync and timetable/scheduler are separate requirements from the home timeline. Include external calendar connection only if a free, privacy-conscious path is available.
 - To-Do completion is a journal-like outcome, not only a binary checkbox: community tutorial describes Complete / Half / Nothing.
 - Group views surface members' To-Dos and progress.
 
@@ -34,6 +35,7 @@ Community sources add important details that the short store description misses:
 - Member insights show total study time, allowed-app time, daily target completion and status.
 - Wake-up/reminder action sends a notification to a group member.
 - Group missions support configurable rules, verification times and frequency; documented examples include wake-up / sit-at-desk and photo proof. Mission participation appears in a logbook, ranking and member insights.
+- A 2025 major-update notice lists time-lapse, calendar sync, personal story/diary, music, To-Do time tracking, missions and timetable/scheduler. Treat these as distinct modules, not just generic planner checkboxes.
 - Community reports studying across multiple groups simultaneously; design membership and presence accordingly.
 - Calendar has schedule/day-off controls; community manual describes marking day off from calendar schedule.
 - Study timer history and daily reset behaviour need timezone-aware tests.
@@ -42,6 +44,7 @@ Community sources add important details that the short store description misses:
 - Allowed Apps list; app-blocking behaviour is native OS-only.
 - Community tutorial mentions in-app dictionary, timer, stopwatch, basic calculator and white noise.
 - CamStudy/photo accountability is not equivalent to live video; distinguish scheduled photo proof from optional camera/video study rooms.
+- Time-lapse and music are separate study-session experiences; time-lapse requires camera/storage consent and music should use licensed or user-provided audio only.
 - Pomodoro/break notifications are part of the expected focus workflow.
 
 ### Social/store/profile
@@ -52,7 +55,7 @@ Community sources add important details that the short store description misses:
 
 ### Community feedback and design risks
 - Users praise subject time tracking, To-Dos, Pomodoro, app blocking, groups and time-lapse/accountability.
-- Complaints/requests include: no satisfying audible Pomodoro alarm, nested/slow entry for past activity, desire for desktop/web, habit tracking, calls/video calls, and less competitive/social pressure.
+- Complaints/requests include: no satisfying audible Pomodoro alarm, nested/slow entry for past activity, desire for desktop/web, habit tracking, calls/video calls, and less competitive/social pressure. Recent Play Store feedback also reports needing a network connection for login and stopping sessions, plus a floating-timer break overlay defect; offline-first session buffering and overlay-state tests are useful quality targets.
 - Recent community posts describe some users finding the app too social/competitive and disliking intrusive ads or gimmicky changes. Therefore Study Together should make social ranking optional, support private/personal-first mode, avoid forced ads, and allow users to mute group activity.
 - A historical manual warns repeated-task deletion may delete prior generated tasks; implement safe recurrence editing with per-occurrence vs entire-series controls.
 
