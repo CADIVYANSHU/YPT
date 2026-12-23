@@ -137,3 +137,26 @@ Use isolated test fixtures and disposable identities only; never seed synthetic 
 - Core flows pass for multiple independent users.
 - Load report includes environment, concurrency, duration, throughput, latency percentiles, error rate and resource limits.
 - Explicitly label native-only and deferred features; never imply they are available in web.
+
+
+## Refreshed YPT benchmark review — 23 December 2026
+Official Google Play listing and recent release notes were rechecked before the Android pass. The current public feature set specifically highlights:
+- A home timeline made from schedule blocks, study records and sleep records.
+- Focus blocks with a phone-lock / Allowed Apps mode.
+- Profile personalization using backgrounds, stickers, text and countdowns.
+- Subject-based study tracking, Pomodoro, automatic session records, daily/weekly/monthly statistics, To-Dos, study groups and real-time group rankings.
+- Optional Wear OS tracking on supported devices.
+
+UX observations from recent public reviews:
+- Keep core actions obvious; avoid hiding basic actions several layers deep as the product grows.
+- Treat app blocking as a native Android capability, not a web/PWA promise.
+- Make timer state resilient to navigation, refresh and connectivity loss; never silently inflate or lose a session.
+- Rankings and group competition should be optional, because some learners find comparison motivating and others find it stressful.
+- The latest home timeline is a useful organizing model, but should remain scannable on a small phone screen.
+
+Android delivery boundary:
+- The current Next.js app is being prepared as an installable PWA for immediate Android browser testing.
+- PWA provides a home-screen launch surface and basic offline fallback; it does not provide OS-level app blocking, reliable background timer guarantees, Wear OS integration or native push guarantees.
+- Native-only functions should be considered only after the mobile web/PWA workflows have been validated.
+
+Benchmark references checked 2026-12-23: Google Play official listing https://play.google.com/store/apps/details?id=com.pallo.passiontimerscoped ; recent reviews and release notes on the same listing; independent overview https://www.typeitout.com/article/yeolpumta-study-tracker-for-neet-ss-preparation/ .
