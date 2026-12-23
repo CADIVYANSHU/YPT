@@ -19,7 +19,7 @@ Study Together is a collaborative study tracker and syllabus planner with a neo-
 - Scheduled deadline audit through Supabase pg_cron (15-minute cadence)
 - Learner discovery with privacy controls for discoverability, chat requests and voice calls
 - Consent-based personal chat requests and realtime private messaging
-- Consent-based audio calling using browser WebRTC, microphone permission, realtime SDP/ICE signalling and optional TURN relay configuration
+- Consent-based one-to-one audio calling and multi-participant group voice discussions using browser WebRTC, microphone permission, realtime SDP/ICE signalling and optional TURN relay configuration
 - Neo-brutalist design: flat colour blocks, strong ink borders, hard offset shadows, sharp window panels and bold typography
 - Empty states instead of fabricated sample records
 
@@ -45,7 +45,7 @@ Next.js 15, React 19, TypeScript, Supabase JS, PostgreSQL, Supabase Realtime and
 
 ## Syllabus CSV format
 
-Use a CSV with a header row. Required columns: `Subject,Chapter`. Optional columns: `Topic,Subtopic,Question`. One row represents one path through the hierarchy. Repeat the subject/chapter/topic values for additional rows beneath the same branch. Blank optional values are skipped. The importer avoids duplicate nodes when the same branch is imported again.
+Use a CSV with a header row. Required columns: `Subject,Chapter`. Optional columns: `Course,Topic,Subtopic,Question`. One row represents one path through the hierarchy. Repeat the subject/chapter/topic values for additional rows beneath the same branch. Blank optional values are skipped. The importer avoids duplicate nodes when the same branch is imported again.
 
 ## Database
 
@@ -53,13 +53,13 @@ Migrations are in `supabase/migrations`. The current Supabase project has migrat
 
 - `0004_syllabus_revision_chat_calls.sql` — syllabus, revision, question targets, private chat and call signalling.
 - `0005_fix_call_request_policy_and_realtime.sql` — corrected bidirectional call permissions and Realtime publication.
-- `0006_privacy_notifications_deadline_audit.sql` — privacy toggles, in-app notifications and scheduled deadline audit.
+- `0006_privacy_notifications_deadline_audit.sql` — privacy toggles, in-app notifications and scheduled deadline audit.\n- `0007_secure_question_target_notification_trigger.sql` — secure target-achievement notifications.\n- `0008_group_voice_rooms_and_signalling.sql` — group audio rooms, member consent and peer signalling.
 
 The deadline audit runs every 15 minutes through pg_cron. The question-target audit marks unmet targets missed and sends an in-app notification; completing a target generates a success notification. Revision plans past their deadline are also marked missed and notified.
 
 ## Audio calling notes
 
-Audio calls are peer-to-peer WebRTC. Both users must have an accepted private chat and the recipient must allow voice calls. The browser requests microphone access only after the call is accepted. STUN servers are configured by default; a TURN relay is strongly recommended for reliable connections across restrictive NATs and corporate/mobile networks. Configure the optional TURN environment variables for production.
+One-to-one audio calls are peer-to-peer WebRTC. Both users must have an accepted private chat and the recipient must allow voice calls. Group audio discussions invite only members who have enabled voice calls; each invitee must accept before joining. The browser requests microphone access only after the call is accepted. STUN servers are configured by default; a TURN relay is strongly recommended for reliable connections across restrictive NATs and corporate/mobile networks. Configure the optional TURN environment variables for production.
 
 ## Verification and release caveats
 
