@@ -1,7 +1,7 @@
 'use client';
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {supabase} from '@/lib/supabase';
-import {Activity,BarChart3,BookOpen,CalendarDays,Check,ChevronLeft,ChevronRight,Clock3,Home,ListTodo,LogIn,Menu,MessageCircle,Pause,Phone,Play,Plus,Settings,Timer,Trophy,Users,X} from 'lucide-react';
+import {Activity,BarChart3,BookOpen,CalendarDays,Check,ChevronLeft,ChevronRight,Clock3,Home,ListTodo,LogIn,Menu,MessageCircle,Pause,Phone,Play,Plus,Settings,Sparkles,Timer,Trophy,Users,X} from 'lucide-react';
 type Subject={id:string;name:string;color:string};
 type Session={id:string;subject_id:string|null;syllabus_node_id?:string|null;questions_completed?:number;started_at:string;ended_at:string|null;duration_seconds:number|null};
 type Task={id:string;title:string;completed_at:string|null;due_date:string};
