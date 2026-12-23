@@ -11,6 +11,7 @@ Public App Store / Google Play material describes YPT as a study timer, tracker,
 - Study groups, shared activity and real-time rankings.
 - Study statistics by day, week and month.
 - Wear OS / Apple Watch integrations (native platform capabilities; not part of a browser-only implementation).
+- The published YPT terms also describe camera-based group study (cam-study), digital items/study tokens, free and paid content, gifting, flashcards/books and in-app purchases. These are additional parity areas to investigate; real-money purchasing is excluded from the free-first build.
 - Recent release notes also describe relative statistics, AI chat using study records, bulk moving To-Dos, profile decoration (backgrounds, stickers, text, countdowns), phone lock for schedule blocks, and app performance fixes.
 
 The user's direct YPT feature observations additionally require parity planning for: calendar, store, attendance, invitations, notifications, internal settings, and day schedule. Exact behaviour and sub-screens for these items must be verified against the installed YPT app/screenshots where public documentation is insufficient.
@@ -36,12 +37,13 @@ A responsive, pastel-card study workspace for CA Foundation, CA Intermediate and
 - Attendance: configurable study attendance goals, daily check-in, streaks, missed-day handling, group attendance and attendance history.
 - Invitations: friend, group and study-room invites; accept/decline; pending/sent history; deep links or invite codes.
 - Notifications centre: unread count, categories, mark read/all read, actionable links, in-app delivery; optional browser notifications with permission.
-- Store: clearly separated virtual items / profile customization and purchase history. Do not implement real-money checkout or paid integrations in the free-first release; virtual rewards must be earned or clearly marked unavailable until policy is decided.
+- Store: virtual items / profile customization, earned rewards, gifting and inventory. Do not implement real-money checkout or paid integrations in the free-first release; paid items remain explicitly unavailable. Investigate flashcards/books as a separate learning library module.
+- Cam-study: investigate browser-based opt-in study room/video sharing as a separate consent-first feature; do not activate camera or publish video without explicit per-session permission.
 - Settings: account/profile, study preferences, timer/Pomodoro, schedule, privacy, notifications, appearance, accessibility, data export/delete, session/device management and about/help.
 - Profile customization: theme/background, stickers/badges, text and countdowns, with original assets.
 - Relative statistics and richer analytics.
 - AI study assistant: defer until a free model/API path and privacy/cost controls are selected; do not silently add a paid dependency.
-- Native-only features (app blocking, Wear OS, Apple Watch, native push) require a separate native client and are not to be falsely represented as available in web.
+- Native-only features (OS app blocking, Wear OS, Apple Watch, native push) require a separate native client and are not to be falsely represented as available in web.
 
 ### CA-specific additions
 - CA course/group structure: Foundation, Intermediate (Group I/II), Final (Group I/II).
