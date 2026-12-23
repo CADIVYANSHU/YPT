@@ -181,3 +181,88 @@ button:disabled{opacity:.45!important}
 
 .groupCallInvite{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px;margin:12px 0;background:var(--neo-yellow)!important;border:2px solid var(--neo-ink)!important;box-shadow:4px 4px 0 var(--neo-ink)!important}
 .groupCallInvite>b{flex:1;min-width:160px;font-size:11px;font-weight:950}
+
+
+/* Soft pastel card system — rebuild foundation */
+:root{
+ --g:#8b83d9;--gd:#655bb4;--gl:#f0efff;--ink:#34334a;--muted:#85849a;
+ --line:#eeedf5;--bg:#f8f7fc;--panel:#ffffff;
+ --pastel-lav:#efedff;--pastel-mint:#e7f6ef;--pastel-peach:#fff0e8;
+ --pastel-yellow:#fff7d9;--pastel-blue:#e9f3ff;--shadow:0 8px 28px rgba(62,53,112,.06);
+}
+html{background:var(--bg);scroll-behavior:smooth}
+body{background:linear-gradient(135deg,#faf9ff 0%,#f8fbfa 52%,#fffaf6 100%);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif}
+button,input,select,textarea{font:inherit}
+button{transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #b7afff;outline-offset:2px}
+.app{background:transparent}
+.sidebar{background:rgba(255,255,255,.92);border-right:1px solid #eeedf5;box-shadow:8px 0 28px rgba(62,53,112,.025);backdrop-filter:blur(16px);padding:25px 16px}
+.brand{padding-bottom:30px}
+.brandIcon{background:linear-gradient(145deg,#a69df0,#8178d2);border-radius:14px;box-shadow:0 6px 14px rgba(129,120,210,.2)}
+.brand b{color:#34334a}
+.navCaption,.pageHead>div>small,.timerTitle>small,.signin>small,.modal>small{color:#a09eb2}
+.navLink{height:44px;border-radius:13px;color:#77758d;font-size:12px}
+.navLink.active{background:#f0efff;color:#655bb4}
+.navLink:hover{background:#f7f5ff}
+.main{background:transparent}
+.topbar{background:rgba(255,255,255,.72);border-bottom:1px solid rgba(238,237,245,.8);backdrop-filter:blur(12px)}
+.content{max-width:1440px}
+.card,.timerCard,.sideCards>*,.calendar,.chatBox,.academyPanel,.academyPrimary,.academyHero,.callPanel,.chatWindow,.groupCard,.importBox{
+ background:#fff;border:1px solid #efedf6;border-radius:20px;box-shadow:var(--shadow)
+}
+.card{padding:22px}
+.primary,.start{background:linear-gradient(135deg,#9389e6,#7e73d2);color:white;border-radius:13px;box-shadow:0 5px 12px rgba(126,115,210,.18)}
+.primary:hover,.start:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(126,115,210,.22)}
+.secondary,.iconBtn,.roundAction{background:#f5f4fb;color:#6e6b87;border:1px solid #eeedf5;border-radius:12px}
+.stop,.callEnd{background:#ffe9e7;color:#c36a68;border-radius:13px}
+.empty{background:#fbfaff;border:1px dashed #e6e3f3;border-radius:17px;color:#77758d}
+.emptyIcon{background:#f0efff;color:#8178d2;border-radius:14px}
+.timerCard{background:linear-gradient(145deg,#fff 0%,#faf9ff 100%)}
+.switcher{background:#f5f4fb;border-radius:14px;padding:4px}
+.switcher button{border-radius:10px}
+.switcher button.active,.sel,.chosen{background:#efedff;color:#655bb4}
+.dial{background:linear-gradient(145deg,#f5f3ff,#fff);border:8px solid #e8e5fb;box-shadow:inset 0 0 0 1px #fff,0 12px 32px rgba(90,79,160,.07)}
+.subjectPicker,.pomSettings,.summary,.metrics,.subjectStats,.calendarHead,.task,.timelineRow,.goalRow,.personRow,.requestRow,.noticeRow{
+ border-radius:14px
+}
+.subjectPicker,.pomSettings,.task,.timelineRow,.goalRow,.personRow,.requestRow,.noticeRow{background:#fbfaff;border:1px solid #f0eef7}
+.summary{background:#f0efff;color:#6259a9}
+.metrics>*:nth-child(4n+1){background:var(--pastel-lav)}
+.metrics>*:nth-child(4n+2){background:var(--pastel-mint)}
+.metrics>*:nth-child(4n+3){background:var(--pastel-peach)}
+.metrics>*:nth-child(4n){background:var(--pastel-yellow)}
+.dateStrip button{border-radius:12px}
+.dateStrip button.active{background:#efedff;color:#655bb4}
+.calendar{padding:16px}
+.calendarHead{background:#f8f7fc;padding:10px}
+.bars span,.metalTrack span{border-radius:999px}
+.groupCard{background:linear-gradient(145deg,#fff,#fbfaff)}
+.groupSymbol{background:#f0efff;color:#756bc6;border-radius:14px}
+.chatBox{background:#fff}
+.chatMessage{background:#f2f0ff;border-radius:16px}
+.chatMessage.mine,.privateBubble.mine{background:#e8f6ee}
+.academyHero{background:linear-gradient(120deg,#f0efff,#f0f8f3 58%,#fff5ec);border-color:#ece9f7}
+.academyTabs{background:#f6f5fb;border-radius:14px;padding:5px}
+.academyTabs button{border-radius:10px}
+.academyTabs button.selected{background:#fff;color:#655bb4;box-shadow:0 2px 8px rgba(62,53,112,.07)}
+.panelIcon,.heroOrb{background:#efedff;color:#756bc6;border-radius:16px}
+.nodeType{border-radius:8px}
+.nodeType.chapter{background:#f0efff;color:#655bb4}
+.nodeType.topic{background:#e7f6ef;color:#398b6b}
+.nodeType.subtopic{background:#fff0e8;color:#c17b5c}
+.nodeType.question{background:#fff7d9;color:#a88b37}
+.goalRow.met{background:#eaf7ef}
+.goalRow.missed{background:#fff0ed}
+.modal,.signinBox,.chatWindow{background:#fff;border:1px solid #eeedf5;border-radius:22px;box-shadow:0 24px 80px rgba(43,39,78,.16)}
+.overlay{background:rgba(45,40,75,.28);backdrop-filter:blur(5px)}
+.toast,.academyToast{background:#37354e;color:#fff;border-radius:12px;box-shadow:0 8px 24px rgba(43,39,78,.16)}
+.privacyToggle{border-radius:12px;background:#f8f7fc}
+.activeCallBar{background:#f0efff;border:1px solid #e5e1fb;border-radius:15px}
+.roomPresence{background:#e7f6ef;border-radius:999px}
+@media(max-width:900px){
+ .sidebar{box-shadow:0 12px 32px rgba(62,53,112,.12)}
+ .card,.timerCard,.academyPanel,.academyPrimary,.academyHero{border-radius:17px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
