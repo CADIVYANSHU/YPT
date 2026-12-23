@@ -53,7 +53,7 @@ Migrations are in `supabase/migrations`. The current Supabase project has migrat
 
 - `0004_syllabus_revision_chat_calls.sql` — syllabus, revision, question targets, private chat and call signalling.
 - `0005_fix_call_request_policy_and_realtime.sql` — corrected bidirectional call permissions and Realtime publication.
-- `0006_privacy_notifications_deadline_audit.sql` — privacy toggles, in-app notifications and scheduled deadline audit.\n- `0007_secure_question_target_notification_trigger.sql` — secure target-achievement notifications.\n- `0008_group_voice_rooms_and_signalling.sql` — group audio rooms, member consent and peer signalling.
+- `0006_privacy_notifications_deadline_audit.sql` — privacy toggles, in-app notifications and scheduled deadline audit.\n- `0007_secure_question_target_notification_trigger.sql` — secure target-achievement notifications.\n- `0008_group_voice_rooms_and_signalling.sql` — group audio rooms, member consent and peer signalling.\n- `0009_tighten_group_call_privacy.sql` — enforce voice opt-in for group invites and active-call signalling.
 
 The deadline audit runs every 15 minutes through pg_cron. The question-target audit marks unmet targets missed and sends an in-app notification; completing a target generates a success notification. Revision plans past their deadline are also marked missed and notified.
 
