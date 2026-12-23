@@ -1,57 +1,71 @@
 # Study Together
 
-A green, collaborative study workspace inspired by publicly documented YPT workflows. This is an original implementation and does not copy YPT proprietary code, branding, assets, or private APIs.
+Study Together is a collaborative study tracker and syllabus planner with a neo-brutalist window-kit interface. It is an original implementation inspired by publicly documented study-timer workflows; it does not copy YPT's proprietary code, brand, assets or private APIs.
 
-## Current prototype features
+## Current release scope
 
-- Supabase email/password sign-in and sign-up
-- Subject creation, stopwatch sessions, pause/resume and Pomodoro mode
-- Timeline, calendar planner, to-do list and study statistics
-- Study groups, invite-code join, group chat and group ranking foundation
-- Hierarchical syllabus builder: course/subject/chapter/topic/subtopic/question
-- Revision plans with repetition counts and due dates
-- Question targets with progress and deadline status audit
-- Public learner directory search and consent-based personal chat requests
-- Private messages become available only after a chat request is accepted
-- Voice-call permission requests and call signalling database foundation
-- Responsive premium green UI with glass-like panels, metallic progress bars, shadows and hover transitions
-- No generated sample students, sessions, group members, rankings or statistics
+- Supabase email/password authentication
+- Subject setup, stopwatch and Pomodoro focus timer
+- Pause/resume with elapsed-time persistence and interrupted-session recovery
+- Study timeline, calendar to-do planner, statistics and subject summaries
+- Private study groups, invite-code joining, group chat, daily group leaderboard
+- Live group-room presence and realtime group messages
+- Hierarchical syllabus: course/subject/chapter/topic/subtopic/question
+- CSV syllabus import with Subject, Chapter, Topic, Subtopic and Question columns
+- Timer sessions linked to a syllabus item and completed-question count
+- Topic-level study history with duration and questions attempted
+- Revision plans with deadline and repetition/pass tracking
+- Question targets with progress, deadline audit and in-app alerts
+- Scheduled deadline audit through Supabase pg_cron (15-minute cadence)
+- Learner discovery with privacy controls for discoverability, chat requests and voice calls
+- Consent-based personal chat requests and realtime private messaging
+- Consent-based audio calling using browser WebRTC, microphone permission, realtime SDP/ICE signalling and optional TURN relay configuration
+- Neo-brutalist design: flat colour blocks, strong ink borders, hard offset shadows, sharp window panels and bold typography
+- Empty states instead of fabricated sample records
+
+## Routes
+
+- `/` — Timer, timeline, planner, groups, ranking and statistics
+- `/academy` — Syllabus builder/import, revision planner, question targets, study history and alerts
+- `/connect` — Learner search, privacy settings, chat requests, private messages and voice calls
 
 ## Stack
 
-Next.js 15, React 19, TypeScript, Supabase JS, PostgreSQL.
+Next.js 15, React 19, TypeScript, Supabase JS, PostgreSQL, Supabase Realtime and browser WebRTC.
 
 ## Windows setup
 
 1. Install Node.js 20.9+.
-2. Clone this repository.
+2. Download or clone the repository.
 3. Copy `.env.example` to `.env.local`.
-4. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (the Supabase publishable key). Never put a service-role/secret key in browser code.
-5. Run `npm install`, then `npm run dev`.
-6. Open http://localhost:3000.
+4. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` to the Supabase project URL and publishable key. Never put a service-role/secret key in browser code.
+5. Optional for more reliable audio calls: configure TURN URL, username and credential. Use short-lived credentials from a TURN provider in production; do not commit permanent credentials.
+6. Run `npm install`, then `npm run dev`.
+7. Open http://localhost:3000.
 
-## Routes
+## Syllabus CSV format
 
-- `/` — Timer, timeline, planner, groups and statistics
-- `/academy` — Syllabus hierarchy, revision plans and question targets
-- `/connect` — Learner search, chat requests, accepted private chat and call requests
+Use a CSV with a header row. Required columns: `Subject,Chapter`. Optional columns: `Topic,Subtopic,Question`. One row represents one path through the hierarchy. Repeat the subject/chapter/topic values for additional rows beneath the same branch. Blank optional values are skipped. The importer avoids duplicate nodes when the same branch is imported again.
 
 ## Database
 
-The application uses the existing Study Together Supabase project. Migrations are in `supabase/migrations`. Migration 0004 adds syllabus hierarchy, revision plans, question targets, direct chat requests/messages, voice-call requests and call signalling records, with row-level security policies. Migration 0005 corrects bidirectional call-request permissions and adds the chat/call tables to Supabase Realtime.
+Migrations are in `supabase/migrations`. The current Supabase project has migrations through:
 
-The current prototype implements voice-call permission/invitation records, not the live WebRTC audio transport. Live audio needs a browser media layer, call lifecycle handling, ICE/STUN/TURN configuration, and careful permission/device testing before it can be called functional.
+- `0004_syllabus_revision_chat_calls.sql` — syllabus, revision, question targets, private chat and call signalling.
+- `0005_fix_call_request_policy_and_realtime.sql` — corrected bidirectional call permissions and Realtime publication.
+- `0006_privacy_notifications_deadline_audit.sql` — privacy toggles, in-app notifications and scheduled deadline audit.
 
-## Prototype limitations / next engineering steps
+The deadline audit runs every 15 minutes through pg_cron. The question-target audit marks unmet targets missed and sends an in-app notification; completing a target generates a success notification. Revision plans past their deadline are also marked missed and notified.
 
-- Add actual WebRTC audio calling and reliable reconnect/timeout handling.
-- Add realtime subscriptions and presence to group and direct chats.
-- Connect timer sessions directly to syllabus nodes and persist topic-level study history.
-- Add server-side scheduled deadline notifications for revision and question targets (the current question-target audit status is calculated from stored counts and deadlines when viewed/updated).
-- Add profile/privacy controls, block/report flows, and stronger moderation.
-- Run a full production build and security review before public deployment.
+## Audio calling notes
 
-This is an evolving prototype. Features should be tested against the live Supabase schema and RLS policies before wider use.
+Audio calls are peer-to-peer WebRTC. Both users must have an accepted private chat and the recipient must allow voice calls. The browser requests microphone access only after the call is accepted. STUN servers are configured by default; a TURN relay is strongly recommended for reliable connections across restrictive NATs and corporate/mobile networks. Configure the optional TURN environment variables for production.
+
+## Verification and release caveats
+
+This codebase has been updated against the live Supabase schema. A full production build must pass in CI before treating the release as verified. Test with at least two separate learner accounts and separate devices/browsers for group presence, private chat, voice calling, privacy denial, CSV import, deadline alerts and timer recovery. Real audio depends on browser microphone permission and suitable network/relay configuration.
+
+No OS-level app blocking, smartwatch integrations, or push notifications are included in this web release. Native mobile support and platform integrations are a later stage.
 
 YPT public product references:
 - https://play.google.com/store/apps/details?id=com.pallo.passiontimerscoped
