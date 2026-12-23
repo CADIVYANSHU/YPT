@@ -157,3 +157,24 @@ button:disabled{opacity:.45!important}
 .academyToast,.toast{background:var(--neo-ink)!important;color:var(--neo-lime)!important;border:2px solid var(--neo-ink)!important;border-radius:2px!important;box-shadow:4px 4px 0 var(--neo-yellow)!important}
 .empty{border:2px dashed #8d9187!important;border-radius:2px!important;background:#fffdf6!important}
 @media(max-width:850px){.academyHero{padding:20px!important}.card,.academyPanel{padding:16px!important}}
+
+.sessionDetailPickers{display:grid;grid-template-columns:1.3fr .7fr;gap:10px;margin:16px 0 0;padding-top:14px;border-top:2px dashed #aaa99d}
+.sessionDetailPickers label{display:grid;gap:7px;font-size:9px;font-weight:950;letter-spacing:1px}
+.sessionDetailPickers select,.sessionDetailPickers input{min-width:0;width:100%;padding:10px;border:2px solid var(--neo-ink);border-radius:2px;background:#fffdf6;color:var(--neo-ink);font-size:11px}
+.roomPresence{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.roomPresence span{font-size:9px;font-weight:850;padding:6px 9px;background:var(--neo-mint);border:2px solid var(--neo-ink);box-shadow:2px 2px 0 var(--neo-ink)}
+.privacyToggle{display:flex!important;align-items:center;gap:10px;padding:12px 0;border-bottom:1px dashed #999;font-size:11px!important;font-weight:850!important}
+.privacyToggle input{width:17px;height:17px;accent-color:#171914}
+.activeCallBar{display:flex;align-items:center;gap:12px;position:sticky;bottom:12px;z-index:50;margin:16px 0}
+.activeCallBar>div{flex:1;display:grid;gap:4px}.activeCallBar b{font-size:12px;font-weight:950}.activeCallBar small{font-size:9px;color:#60675b}
+.callControl,.callEnd{display:flex;align-items:center;gap:7px;padding:9px 12px;border:2px solid var(--neo-ink);border-radius:2px;box-shadow:3px 3px 0 var(--neo-ink);font-size:10px;font-weight:950;background:var(--neo-mint)}
+.callEnd{background:var(--neo-pink)}
+.callPending{font-size:10px;font-weight:850;color:#5b6258}
+.importBox{display:grid;gap:8px;margin-top:20px;background:#f7f0d8!important}
+.importBox>b{font-size:12px;font-weight:950;text-transform:uppercase}
+.importBox>small{font-size:10px;color:#5d655a;line-height:1.5}
+.noticeRow{cursor:pointer}
+.noticeRow b{font-size:12px;font-weight:950}
+.noticeRow small{font-size:10px;color:#4e584c}
+.noticeRow time{font-size:9px;color:#6b7368}
+@media(max-width:580px){.sessionDetailPickers{grid-template-columns:1fr}.activeCallBar{flex-wrap:wrap}.activeCallBar>div{min-width:100%}}
